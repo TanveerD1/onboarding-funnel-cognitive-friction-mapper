@@ -1,6 +1,8 @@
 # Onboarding Funnel Cognitive Friction Mapper
 
-> **Live Interactive Dashboard:** [https://tanveerd1.github.io/onboarding-funnel-cognitive-friction-mapper/](https://tanveerd1.github.io/onboarding-funnel-cognitive-friction-mapper/) · **Repository:** [github.com/TanveerD1/onboarding-funnel-cognitive-friction-mapper](https://github.com/TanveerD1/onboarding-funnel-cognitive-friction-mapper)
+[![Launch Live Interactive Dashboard](https://img.shields.io/badge/Live_Dashboard-Launch_Interactive-0284C7?style=for-the-badge)](https://tanveerd1.github.io/onboarding-funnel-cognitive-friction-mapper/)
+
+**Portfolio Hub:** [tanveerd1.github.io](https://tanveerd1.github.io/) · **Flagship SaaS:** [BehaviorOS](https://github.com/TanveerD1/behavior-os-engine) · **Source:** [github.com/TanveerD1/onboarding-funnel-cognitive-friction-mapper](https://github.com/TanveerD1/onboarding-funnel-cognitive-friction-mapper)
 
 **Discrete-Time Markov Chain Flow Diagnostics, Backward-Loop Detection, and Shannon Hesitation Entropy for SaaS & Mobile Fintech Growth Teams**
 
