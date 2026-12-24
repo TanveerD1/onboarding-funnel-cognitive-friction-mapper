@@ -66,6 +66,19 @@ flowchart LR
 
 ---
 
+## Data Provenance, Assumptions & Limitations
+
+- **Data Provenance:** All reported metrics, Sankey flows, transition matrices, and friction rankings are generated from a deterministic synthetic clickstream dataset (`data/generate_synthetic_data.py`, `seed=42`; 25,000 simulated onboarding sessions across 7 steps)—**not** proprietary product-analytics or mobile fintech event logs.
+- **Key Statistical Assumptions:**
+  - **First-Order Markov (Memoryless) Property:** Transition probabilities $P(S_{t+1} = j \mid S_t = i)$ depend only on the current screen, ignoring full prior path history, repeat-attempt count, and latent user intent (e.g., whether a user visiting `S2` for the third time behaves differently from a first-time visitor).
+  - **Session Timeout & Truncation Bias:** Events cut off by fixed inactivity windows or browser backgrounding are collapsed into `DROP_OFF`, potentially inflating abandonment rates for asynchronous steps like KYC document capture where users leave to photograph IDs and return in a new session.
+  - **Channel & Cohort Homogeneity:** Aggregating all traffic into a single transition matrix assumes static transition probabilities across acquisition channels, device types, geographies, and user tenure; Simpson's paradox can mask localized bottlenecks unless flows are segmented.
+- **Before Production Deployment:**
+  - Validate event-tracking schema completeness, deduplication, and cross-session identity stitching on live telemetry; run segmented matrices (paid vs. organic, iOS vs. Android, new vs. returning) and compare first-order vs. higher-order/time-aware dwell models.
+  - Pair high-entropy screen flags with qualitative session replays or usability interviews and obtain product/UX sign-off before prioritizing costly onboarding redesigns.
+
+---
+
 ## Quickstart Commands
 
 ```powershell
