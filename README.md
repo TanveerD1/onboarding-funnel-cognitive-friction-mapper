@@ -20,9 +20,9 @@
 
 ## 2. TL;DR Executive Summary (30-Second Read)
 
-- **What it is:** A clickstream diagnostic tool that maps every forward step, backward "confusion loop," pause time, and exit in your onboarding flow—so product teams fix the *real* bottleneck instead of guessing.
+- **What it is:** A clickstream diagnostic tool that maps every forward step, backward "confusion loop," pause time, and exit in your onboarding flow, so product teams fix the *real* bottleneck instead of guessing.
 - **Who it is for:** Product Managers, UX Designers, Fintech/Mobile Growth Leads, and Heads of Activation tired of staring at flat, straight-line funnel bars.
-- **What goes in:** One event-level clickstream CSV (`onboarding_clickstream_events.csv` — `119,287` screen-to-screen transitions across `25,000` user sessions).
+- **What goes in:** One event-level clickstream CSV (`onboarding_clickstream_events.csv`, `119,287` screen-to-screen transitions across `25,000` user sessions).
 - **What comes out:** An executive Sankey flow diagram highlighting backward loops, a transition-probability heatmap + hesitation entropy ranking, tabular CSVs, and simulated redesign ROI metrics.
 - **Bottom-line business impact:** Pinpoints **`S4_KYC_Doc_Upload`** as the #1 friction hotspot (**32.0% backward-loop rate**, **1.800 bits entropy**, **164.3s median dwell**, **24.3% direct drop-off**); fixing that single screen recovers an estimated **1,678 new activated users (+6.71 pp end-to-end activation lift)**.
 
@@ -34,7 +34,7 @@ Standard product analytics dashboards draw funnels as a simple straight staircas
 
 That picture hides what real people actually do. When a user hits the `KYC Document Upload` screen and realizes their address doesn't match or they forgot which legal name they typed earlier, they **hit the Back button to `Account Info`**, hesitate for nearly 3 minutes, and often give up altogether.
 
-A straight-line funnel misreads that back-and-forth churn—making teams waste months redesigning healthy screens while the **#1 confusion loop** quietly drains thousands of signups every month.
+A straight-line funnel misreads that back-and-forth churn, making teams waste months redesigning healthy screens while the **#1 confusion loop** quietly drains thousands of signups every month.
 
 ---
 
@@ -43,19 +43,19 @@ A straight-line funnel misreads that back-and-forth churn—making teams waste m
 Three cognitive patterns explain what shows up in the clickstream:
 
 - **Decision Uncertainty & Hesitation Loops:** When a screen asks for unexpected or high-stakes information (like uploading a government ID) without clear reassurance, users hesitate and bounce backward to double-check earlier entries. That branching chaos registers as high **Shannon entropy**.
-- **Cognitive Load & Dwell-Time Drag:** Healthy steps take **19–57 seconds** (`S1`, `S2`, `S3`, `S5`, `S6`). At `S4_KYC_Doc_Upload`, median dwell spikes to **164.3 seconds** (nearly **3×–8× longer**), signaling users are hunting for documents, fighting upload errors, or second-guessing trust/privacy.
-- **Sunk-Cost Exhaustion:** Every backward trip (`S4 → S2`) forces users to re-do work they already completed. By the time frustration exceeds motivation, users abandon into `DROP_OFF`—even though `90%` of users who simply make it past `S5` and `S6` happily activate!
+- **Cognitive Load & Dwell-Time Drag:** Healthy steps take **19-57 seconds** (`S1`, `S2`, `S3`, `S5`, `S6`). At `S4_KYC_Doc_Upload`, median dwell spikes to **164.3 seconds** (nearly **3×-8× longer**), signaling users are hunting for documents, fighting upload errors, or second-guessing trust/privacy.
+- **Sunk-Cost Exhaustion:** Every backward trip (`S4 → S2`) forces users to re-do work they already completed. By the time frustration exceeds motivation, users abandon into `DROP_OFF`, even though `90%` of users who simply make it past `S5` and `S6` happily activate!
 
 ---
 
 ## 5. Data Science Translated (Zero-Jargon Dictionary)
 
-> **Everyday Analogy:** Think of a standard funnel chart like counting cars entering and leaving a highway—you know how many vanished, not *why*. This tool acts like **overhead traffic-camera footage at a confusing roundabout**: it spots the exact exit where drivers slam the brakes, loop backward, and give up.
+> **Everyday Analogy:** Think of a standard funnel chart like counting cars entering and leaving a highway, you know how many vanished, not *why*. This tool acts like **overhead traffic-camera footage at a confusing roundabout**: it spots the exact exit where drivers slam the brakes, loop backward, and give up.
 
 | Technical Term | Plain-English Meaning | Why It Matters Financially |
 | --- | --- | --- |
 | **Discrete-Time Markov Chain** | A step-by-step map showing the exact % chance a user moves from *any* screen to *any* next screen (forward, backward, or out). | Exposes hidden U-turns and rework that straight-line funnels hide. |
-| **Absorbing State (`S7_Activated`, `DROP_OFF`)** | A "final destination" screen where a session permanently ends—either success (`Activated`) or abandonment (`DROP_OFF`). | Counts true end-to-end outcomes accurately without double-counting loops. |
+| **Absorbing State (`S7_Activated`, `DROP_OFF`)** | A "final destination" screen where a session permanently ends, either success (`Activated`) or abandonment (`DROP_OFF`). | Counts true end-to-end outcomes accurately without double-counting loops. |
 | **Shannon Hesitation Entropy (`H`, in bits)** | A `0`-to-high confusion score. `0.0` means everyone takes one clear path; higher bits mean users scatter in multiple directions. | Quantifies **where users feel lost**, even before they quit. |
 | **Backward-Loop Rate** | The % of exits from a screen that go **backward** to an earlier step instead of moving forward. | Flags UX rework (missing inline hints, mismatched validation, hidden rules). |
 | **Median Dwell Time** | The typical number of seconds spent stuck on a screen (`median` prevents a few abandoned open tabs from skewing the average). | Separates quick decisive clicks from slow, frustrating struggles. |
@@ -77,24 +77,24 @@ flowchart LR
 ```
 
 ### Exact Input Columns (`data/onboarding_clickstream_events.csv`)
-- `session_id` — Unique onboarding attempt ID (`25,000` sessions)
-- `step_order` — Sequence number inside the session
-- `from_state` — Screen the user just left (`S1_Landing` … `S6_First_Action`)
-- `to_state` — Next screen visited (or `S7_Activated` / `DROP_OFF`)
-- `dwell_seconds` — Time spent on `from_state` before transitioning
-- `device` — Platform category
-- `event_timestamp` — Chronological event timestamp
+- `session_id`, Unique onboarding attempt ID (`25,000` sessions)
+- `step_order`, Sequence number inside the session
+- `from_state`, Screen the user just left (`S1_Landing` … `S6_First_Action`)
+- `to_state`, Next screen visited (or `S7_Activated` / `DROP_OFF`)
+- `dwell_seconds`, Time spent on `from_state` before transitioning
+- `device`, Platform category
+- `event_timestamp`, Chronological event timestamp
 
 ### Numbered Processing Steps
 1. **Build Transition Matrix:** Counts every `from_state → to_state` jump across all `119,287` events and converts counts into row percentages (`P(Next | Current)`).
 2. **Track Absorbing Outcomes:** Totals finalized sessions (`6,864` `S7_Activated`, `17,944` `DROP_OFF`; `192` / `0.77%` remaining open/in-progress).
-3. **Score Cognitive Friction:** Calculates Shannon hesitation entropy `H(Sᵢ)` in bits, backward-loop %, direct drop-off %, and median dwell time for each active screen `S1`–`S6`.
+3. **Score Cognitive Friction:** Calculates Shannon hesitation entropy `H(Sᵢ)` in bits, backward-loop %, direct drop-off %, and median dwell time for each active screen `S1`-`S6`.
 4. **Rank & Simulate Fix ROI:** Scores every step (`S4` wins at **`56.31`**, more than **2×** #2 `S5` at `25.60`) and simulates the activation lift from fixing `S4_KYC_Doc_Upload` alone.
 5. **Export Decision Artifacts (`outputs/`):**
-   - `onboarding_sankey_flow.png` & `.html` — Flow map highlighting the `S4 → S2` hesitation loop.
-   - `transition_entropy_heatmap.png` & `.html` — Transition probability heatmap + ranked entropy bars.
-   - `markov_transition_matrix.csv` & `step_friction_rankings.csv` — Exact tabular metrics.
-   - `summary_metrics.json` & `summary_report.md` — Executive metrics summary.
+   - `onboarding_sankey_flow.png` & `.html`, Flow map highlighting the `S4 → S2` hesitation loop.
+   - `transition_entropy_heatmap.png` & `.html`, Transition probability heatmap + ranked entropy bars.
+   - `markov_transition_matrix.csv` & `step_friction_rankings.csv`, Exact tabular metrics.
+   - `summary_metrics.json` & `summary_report.md`, Executive metrics summary.
 
 ---
 
@@ -110,9 +110,9 @@ Interactive Plotly versions live at [tanveerd1.github.io/onboarding-funnel-cogni
   - Arcs **above** the boxes show **backward confusion loops** (users retreating to earlier steps).
   - Arrows **below** the boxes show **direct drop-offs** into the red `Absorbing DROP_OFF State` bar (`17,944` abandoned sessions).
 - **What to Look For:**
-  - **Thick solid orange curve above the middle:** **`MAJOR HESITATION LOOP: S4 → S2`** — **`5,302` backward transitions (`24.2%` of all `S4` exits!)**. Compare that against tiny dashed gold arcs elsewhere (`S2→S1: 1,387`, `S3→S2: 991`, `S4→S3: 1,706`, `S5→S4: 678`, `S6→S5: 237`).
-  - **Thick crimson downward arrow under `S4`:** **`−5,327` direct abandonments (`24.3%` drop-off)**—the single biggest leak in the entire product.
-  - **Light-blue forward bars:** Healthy screens forward `78%`–`85%` of traffic (and **`90%`** from `S6 → S7`), whereas **`S4 → S5` drops to just `44%`**.
+  - **Thick solid orange curve above the middle:** **`MAJOR HESITATION LOOP: S4 → S2`**, **`5,302` backward transitions (`24.2%` of all `S4` exits!)**. Compare that against tiny dashed gold arcs elsewhere (`S2→S1: 1,387`, `S3→S2: 991`, `S4→S3: 1,706`, `S5→S4: 678`, `S6→S5: 237`).
+  - **Thick crimson downward arrow under `S4`:** **`−5,327` direct abandonments (`24.3%` drop-off)**, the single biggest leak in the entire product.
+  - **Light-blue forward bars:** Healthy screens forward `78%`-`85%` of traffic (and **`90%`** from `S6 → S7`), whereas **`S4 → S5` drops to just `44%`**.
 - **Business Decision Rule:** **Freeze redesigns on `S1`, `S2`, `S3`, and `S6`** and dedicate the next sprint to **`S4_KYC_Doc_Upload`** (add inline document checklists, auto-crop preview, and editable account details without losing progress).
 
 ### Chart 2: Markov Transition Probability Matrix & Shannon Hesitation Entropy
@@ -120,10 +120,10 @@ Interactive Plotly versions live at [tanveerd1.github.io/onboarding-funnel-cogni
 
 - **X-Axis & Y-Axis (In Plain Words):**
   - *Left panel (Heatmap):* **Y-axis** = `Current State` (where the user is now). **X-axis** = `Next State` (where they go next). Color runs from **pale yellow (`0.0` = never)** to **deep navy (`1.0` = everyone)**.
-  - *Right panel (Bar chart):* **X-axis** = `Shannon Entropy (bits)`—higher means more scattered, uncertain paths. **Y-axis** = onboarding steps sorted from *most confusing* (top) to *clearest* (bottom).
+  - *Right panel (Bar chart):* **X-axis** = `Shannon Entropy (bits)`, higher means more scattered, uncertain paths. **Y-axis** = onboarding steps sorted from *most confusing* (top) to *clearest* (bottom).
 - **What to Look For:**
-  - *Left panel:* Every healthy screen has **one solid dark-navy square** marching down the diagonal (`0.84`, `0.82`, `0.85`, `0.78`, `0.90`). Look at row **`S4 KYC Doc Upload`**—the dark square **vanishes** and splits into **3 pale/teal smudges**: `0.24` backward to `S2`, `0.44` forward to `S5`, and `0.24` to `DROP OFF` (plus `0.08` to `S3`).
-  - *Right panel:* **`S4 KYC Doc Upload` stands out in bold orange at `1.80 bits (loop 32.0%)`**—nearly **2× higher** than runner-up `S5 Bank Link` (`0.95 bits`, `loop 6.9%`) and **over 3× higher** than `S6 First Action` (`0.55 bits`, `loop 3.1%`).
+  - *Left panel:* Every healthy screen has **one solid dark-navy square** marching down the diagonal (`0.84`, `0.82`, `0.85`, `0.78`, `0.90`). Look at row **`S4 KYC Doc Upload`**, the dark square **vanishes** and splits into **3 pale/teal smudges**: `0.24` backward to `S2`, `0.44` forward to `S5`, and `0.24` to `DROP OFF` (plus `0.08` to `S3`).
+  - *Right panel:* **`S4 KYC Doc Upload` stands out in bold orange at `1.80 bits (loop 32.0%)`**, nearly **2× higher** than runner-up `S5 Bank Link` (`0.95 bits`, `loop 6.9%`) and **over 3× higher** than `S6 First Action` (`0.55 bits`, `loop 3.1%`).
 - **Business Decision Rule:** Aim for **one dark-navy forward cell (`≥ 0.75`)** on every row and **entropy below `1.0 bit`**. Any orange bar above `1.0 bit` signals a broken flow requiring immediate UX triage.
 
 ---
@@ -152,12 +152,12 @@ All numbers below come directly from [`outputs/summary_metrics.json`](outputs/su
 
 ## 9. Data Provenance, Honest Limitations & 3-Command Quickstart
 
-- **Data Provenance:** All reported metrics, Sankey flows, transition matrices, and ROI projections are generated from a deterministic synthetic clickstream dataset (`data/generate_synthetic_data.py`, `seed=42`; `25,000` simulated onboarding sessions across 7 steps)—**not** proprietary fintech or product-analytics logs.
+- **Data Provenance:** All reported metrics, Sankey flows, transition matrices, and ROI projections are generated from a deterministic synthetic clickstream dataset (`data/generate_synthetic_data.py`, `seed=42`; `25,000` simulated onboarding sessions across 7 steps), **not** proprietary fintech or product-analytics logs.
 - **Honest Statistical Assumptions & Limitations:**
   - *First-Order Markov (Memoryless) Assumption:* Transition probabilities depend only on the *current* screen, ignoring how many times a user has already visited it (a user returning to `S2` for a third time behaves differently than a first-time visitor).
   - *Session Timeout & Asynchronous KYC Bias:* Users who pause to photograph an ID and return in a fresh session may be misclassified as `DROP_OFF` unless cross-session identity stitching is enabled.
   - *Aggregate Matrix Assumption:* Blending all traffic together hides differences across iOS vs. Android, organic vs. paid channels, and regions. Always segment matrices before finalizing product roadmaps.
-- **Before Production Deployment:** Audit tracking completeness and duplicate events on live telemetry, stitch asynchronous KYC sessions by user ID, run segmented matrices by device/channel, and pair high-entropy flags with 5–10 real session replays or usability interviews before shipping a redesign.
+- **Before Production Deployment:** Audit tracking completeness and duplicate events on live telemetry, stitch asynchronous KYC sessions by user ID, run segmented matrices by device/channel, and pair high-entropy flags with 5-10 real session replays or usability interviews before shipping a redesign.
 
 ### 3-Command Quickstart (CPU-Only Python)
 ```powershell
