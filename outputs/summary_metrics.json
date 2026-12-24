@@ -1,0 +1,84 @@
+{
+  "total_sessions": 25000,
+  "total_events": 119287,
+  "activated_sessions": 6864,
+  "dropoff_sessions": 17944,
+  "overall_activation_rate_pct": 27.46,
+  "top_bottleneck": {
+    "step": "S4_KYC_Doc_Upload",
+    "total_visits": 21903,
+    "direct_dropoffs": 5327,
+    "dropoff_rate": 0.2432,
+    "backward_loop_rate": 0.32,
+    "shannon_entropy_bits": 1.8002,
+    "median_dwell_seconds": 164.3,
+    "friction_priority_score": 56.31
+  },
+  "simulated_roi_fix_top_step": {
+    "target_step": "S4_KYC_Doc_Upload",
+    "estimated_incremental_activations": 1678,
+    "activation_rate_lift_pp": 6.71
+  },
+  "step_rankings": [
+    {
+      "step": "S1_Landing",
+      "total_visits": 26386,
+      "direct_dropoffs": 4117,
+      "dropoff_rate": 0.156,
+      "backward_loop_rate": 0.0,
+      "shannon_entropy_bits": 0.6247,
+      "median_dwell_seconds": 19.2,
+      "friction_priority_score": 15.9
+    },
+    {
+      "step": "S2_Account_Info",
+      "total_visits": 28541,
+      "direct_dropoffs": 3746,
+      "dropoff_rate": 0.1312,
+      "backward_loop_rate": 0.0486,
+      "shannon_entropy_bits": 0.8311,
+      "median_dwell_seconds": 50.7,
+      "friction_priority_score": 22.1
+    },
+    {
+      "step": "S3_Email_Verify",
+      "total_visits": 25078,
+      "direct_dropoffs": 2800,
+      "dropoff_rate": 0.1117,
+      "backward_loop_rate": 0.0395,
+      "shannon_entropy_bits": 0.7381,
+      "median_dwell_seconds": 29.6,
+      "friction_priority_score": 18.54
+    },
+    {
+      "step": "S4_KYC_Doc_Upload",
+      "total_visits": 21903,
+      "direct_dropoffs": 5327,
+      "dropoff_rate": 0.2432,
+      "backward_loop_rate": 0.32,
+      "shannon_entropy_bits": 1.8002,
+      "median_dwell_seconds": 164.3,
+      "friction_priority_score": 56.31
+    },
+    {
+      "step": "S5_Bank_Link",
+      "total_visits": 9774,
+      "direct_dropoffs": 1450,
+      "dropoff_rate": 0.1484,
+      "backward_loop_rate": 0.0694,
+      "shannon_entropy_bits": 0.9526,
+      "median_dwell_seconds": 56.5,
+      "friction_priority_score": 25.6
+    },
+    {
+      "step": "S6_First_Action",
+      "total_visits": 7605,
+      "direct_dropoffs": 504,
+      "dropoff_rate": 0.0663,
+      "backward_loop_rate": 0.0312,
+      "shannon_entropy_bits": 0.5489,
+      "median_dwell_seconds": 42.6,
+      "friction_priority_score": 14.56
+    }
+  ]
+}
